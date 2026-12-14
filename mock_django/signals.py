@@ -6,7 +6,10 @@ mock_django.signals
 :license: Apache License 2.0, see LICENSE for more details.
 """
 import contextlib
-import mock
+try:
+    from unittest import mock
+except ImportError:  # Python < 3.3
+    import mock
 
 
 @contextlib.contextmanager

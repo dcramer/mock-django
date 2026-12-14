@@ -7,7 +7,10 @@ mock_django.query
 """
 import copy
 
-import mock
+try:
+    from unittest import mock
+except ImportError:  # Python < 3.3
+    import mock
 from .shared import SharedMock
 
 __all__ = ('QuerySetMock',)
