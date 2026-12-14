@@ -20,7 +20,7 @@ setup(
     packages=find_packages(exclude=['tests', 'tests.*']),
     install_requires=[
         'Django>=1.4',
-        'mock',
+        'mock; python_version < "3.3"',
     ],
     tests_require=[
         'unittest2',

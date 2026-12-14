@@ -1,4 +1,7 @@
-import mock
+try:
+    from unittest import mock
+except ImportError:  # Python < 3.3
+    import mock
 
 
 class SharedMock(mock.MagicMock):

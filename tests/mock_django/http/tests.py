@@ -15,7 +15,10 @@ except ImportError:
 import django
 from django.contrib.auth.models import AnonymousUser
 
-from mock import Mock
+try:
+    from unittest.mock import Mock
+except ImportError:  # Python < 3.3
+    from mock import Mock
 
 from mock_django.http import MockHttpRequest
 from mock_django.http import WsgiHttpRequest

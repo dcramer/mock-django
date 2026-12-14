@@ -6,7 +6,10 @@ mock_django.managers
 :license: Apache License 2.0, see LICENSE for more details.
 """
 
-import mock
+try:
+    from unittest import mock
+except ImportError:  # Python < 3.3
+    import mock
 from .query import QuerySetMock
 from .shared import SharedMock
 
